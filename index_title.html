@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✿ Whimsy Diaries ✿</title>
+  <style>
+    /* --- Floating Title Animation --- */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .whismy-word span {
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .whismy-word span:nth-child(1) { animation-delay: 0.0s; }
+    .whismy-word span:nth-child(2) { animation-delay: 0.2s; }
+    .whismy-word span:nth-child(3) { animation-delay: 0.4s; }
+    .whismy-word span:nth-child(4) { animation-delay: 0.6s; }
+    .whismy-word span:nth-child(5) { animation-delay: 0.8s; }
+    .whismy-word span:nth-child(6) { animation-delay: 1.0s; }
+    .whismy-word span:nth-child(7) { animation-delay: 1.2s; }
+    .whismy-word span:nth-child(8) { animation-delay: 1.4s; }
+    .whismy-word span:nth-child(9) { animation-delay: 1.6s; }
+    .whismy-word span:nth-child(10) { animation-delay: 1.8s; }
+    .whismy-word span:nth-child(11) { animation-delay: 2.0s; }
+    .whismy-word span:nth-child(12) { animation-delay: 2.2s; }
+    .whismy-word span:nth-child(13) { animation-delay: 2.4s; }  
+
+    /* --- Page Background --- */
+    body {
+      background-image: url("scrapbook-bg.jpg");
+      background-attachment: fixed;
+      background-repeat: repeat;
+      background-size: 400px auto;
+      background-color: #f4f1ea;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13.5px;
+      color: #3a322d;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* --- Outer Y2K Tiled Frame --- */
+    .y2k-outer-frame {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px;
+      background-image: url("vintage-tiles.jpg");
+      background-repeat: repeat;
+      background-size: 240px auto;
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #7d786e;
+      border-bottom: 3px solid #7d786e;
+      box-shadow: 6px 6px 0px rgba(92, 118, 88, 0.35);
+    }
+
+    /* --- Main Inner Desktop Container --- */
+    .neocities-wrapper {
+      background-color: rgba(255, 253, 249, 0.93);
+      border: 2px dashed #9cb396;
+      padding: 18px;
+    }
+
+    /* --- Header Row: WHIMSY + "diaries" Letter Blocks --- */
+    .title-banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .main-title {
+      color: #5c7658;
+      text-shadow: 2px 2px 0px #f3c6c6, -1px -1px 0px #ffffff;
+      margin: 0;
+      font-size: 3.3rem;
+      font-weight: bold;
+      letter-spacing: 6px;
+      line-height: 1;
+    }
+
+    /* --- "diaries" spelled out from letters.jpg --- */
+    .diaries-blocks {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .letter-box {
+      width: 46px;
+      height: 46px;
+      overflow: hidden;
+      border: 2px solid #d89b9b;
+      border-radius: 6px;
+      background-color: #ffffff;
+      box-shadow: 2px 2px 0px rgba(92, 118, 88, 0.25);
+      display: inline-block;
+    }
+
+    .letter-box img {
+      width: 220px;
+      height: auto;
+      display: block;
+      max-width: none;
+      transform: rotate(90deg);
+      transform-origin: center center;
+    }
+
+    /* Fine-tune each tile's offset inside .letter-box if needed */
+    .tile-d img { margin-left: -12px; margin-top: -10px; }
+    .tile-i-1 img { margin-left: -78px; margin-top: -128px; }
+    .tile-a img { margin-left: -12px; margin-top: -128px; }
+    .tile-r img { margin-left: -144px; margin-top: -88px; }
+    .tile-i-2 img { margin-left: -78px; margin-top: -128px; }
+    .tile-e img { margin-left: -45px; margin-top: -128px; }
+    .tile-s img { margin-left: -144px; margin-top: -50px; }
+
+    /* --- Glossy Y2K Scrolling Marquee --- */
+    .marquee-bar {
+      background: linear-gradient(180deg, #fff5f5 0%, #f7e1e1 100%);
+      border: 2px dotted #d89b9b;
+      color: #6b4c4c;
+      padding: 6px 10px;
+      margin-bottom: 18px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+
+    /* --- Single Left Sidebar + Center/Right Main Blog --- */
+    .desktop-layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .left-sidebar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .main-blog {
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* --- Glossy 2000s Window Styling --- */
+    .retro-window {
+      background-color: #ece9d8;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #7d786e;
+      border-bottom: 2px solid #7d786e;
+      box-shadow: 3px 3px 0px rgba(58, 50, 45, 0.18);
+    }
+
+    .window-header {
+      background: linear-gradient(180deg, #9bb596 0%, #688563 50%, #5c7658 100%);
+      color: #ffffff;
+      text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.25);
+      font-weight: bold;
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.4px;
+    }
+
+    .window-buttons {
+      background-color: #ece9d8;
+      color: #3a322d;
+      text-shadow: none;
+      padding: 0px 5px;
+      font-size: 0.72rem;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #7d786e;
+      border-bottom: 1px solid #7d786e;
+    }
+
+    .window-toolbar {
+      background-color: #f3f1e8;
+      border-bottom: 1px solid #c5c0b4;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      color: #5c564e;
+      display: flex;
+      gap: 10px;
+    }
+
+    .address-box {
+      background-color: #ffffff;
+      border: 1px inset #b8b4a8;
+      padding: 1px 6px;
+      flex-grow: 1;
+      color: #5c7658;
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .window-content {
+      background-color: #fffdf9;
+      margin: 6px;
+      padding: 12px;
+      border-top: 2px solid #8a867c;
+      border-left: 2px solid #8a867c;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      line-height: 1.6;
+    }
+
+    /* --- Mini Stamps --- */
+    .mini-stamps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .stamp {
+      background: linear-gradient(180deg, #fff7f7 0%, #f4dada 100%);
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #c48484;
+      border-bottom: 1px solid #c48484;
+      color: #6b4c4c;
+      font-size: 0.72rem;
+      padding: 3px 6px;
+      font-weight: bold;
+    }
+
+    .stamp.green {
+      background: linear-gradient(180deg, #f4f9f3 0%, #dce8da 100%);
+      border-right: 1px solid #7d9978;
+      border-bottom: 1px solid #7d9978;
+      color: #465e42;
+    }
+
+    /* --- Y2K Photo & Scrapbook Frames --- */
+    .y2k-photo-frame {
+      background-color: #f7e6e6;
+      border: 2px dashed #d89b9b;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .y2k-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #8a867c;
+      background-color: #ffffff;
+    }
+
+    .photo-caption {
+      font-size: 0.75rem;
+      color: #6b4c4c;
+      margin-top: 6px;
+      font-weight: bold;
+    }
+
+    /* --- Main Blog Entry Details --- */
+    .blog-window-content {
+      padding: 18px 22px;
+    }
+
+    .entry-meta {
+      background-color: #f3f7f2;
+      border: 1px dashed #9cb396;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: #4f664b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .retro-divider {
+      border: 0;
+      border-top: 2px dotted #d89b9b;
+      margin: 14px 0;
+    }
+
+    .blog-text h2 {
+      margin-top: 4px;
+      margin-bottom: 12px;
+      color: #5c7658;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .blog-text p {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .y2k-kaomoji-divider {
+      text-align: center;
+      color: #74916f;
+      font-size: 0.85rem;
+      margin: 14px 0 4px;
+      letter-spacing: 2px;
+    }
+
+    /* --- Footer --- */
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #6b4c4c;
+      background-color: #f7e6e6;
+      border: 1px dotted #d89b9b;
+      padding: 6px;
+    }
+
+    /* --- Responsive Stack for Mobile --- */
+    @media (max-width: 860px) {
+      .desktop-layout {
+        grid-template-columns: 1fr;
+      }
+      .main-title {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="y2k-outer-frame">
+    <div class="neocities-wrapper">
+
+      <!-- Floating Title + "diaries" Letter Blocks -->
+      <div class="title-banner-row">
+        <h1 class="main-title whismy-word">
+          <span>W</span><span>H</span><span>I</span><span>M</span><span>S</span><span>Y</span>
+          <span> D</span><span>I</span><span>A</span><span>R</span><span>I</span><span>E</span><span>S</span>
+        </h1>
+
+        
+
+      <!-- Classic Scrolling Marquee Banner -->
+      <div class="marquee-bar">
+        <marquee scrollamount="4">
+          ✿ welcome to whimsy diaries!! ✿ reading • writing • music • politics • cats ✿ thanks for visiting my little corner of the web!! ✿
+        </marquee>
+      </div>
+
+      <!-- Left Sidebar + Main Blog Layout -->
+      <div class="desktop-layout">
+
+        <!-- SINGLE LEFT SIDEBAR: 1. Intro, 2. Picture -->
+        <aside class="left-sidebar">
+
+          <!-- 1. Intro -->
+          <div class="retro-window">
+            <div class="window-header">
+              <span>✿ about_me.txt</span>
+              <span class="window-buttons">_ □ X</span>
+            </div>
+            <div class="window-toolbar">
+              <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+            </div>
+            <div class="window-content">
+              <p style="margin-top: 0;"><strong>Welcome to Whimsy Diaries!</strong></p>
+              <p>What you will be reading are the thoughts and analysis in the perspective of a high school girl.</p>
+              <p>Some facts about me include that I LOVE: reading, writing, music, politics, and cats! Plus another fun fact is that I am a retired farm girl! Anyways I hope you enjoy!</p>
+              <p style="margin-bottom: 0;">Love,<br><strong>Katherine ✿</strong></p>
+
+              <div class="mini-stamps">
+                <span class="stamp">✿ books</span>
+                <span class="stamp green">♫ music</span>
+                <span class="stamp">✎ writing</span>
+                <span class="stamp green">ฅ^•ﻌ•^ฅ cats</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Picture (dog-mood.jpg) -->
+          <div class="retro-window">
+            <div class="window-header">
+              <span>♡ dog_mood.jpg</span>
+              <span class="window-buttons">_ □ X</span>
+            </div>
+            <div class="window-content">
+              <div class="y2k-photo-frame">
+                <img src="dog-mood.jpg" alt="Dog sitting in purple flowers with text: i can't control it so i shouldn't worry">
+                <div class="photo-caption">✿ daily reminder ✿</div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- CENTER / RIGHT MAIN BLOG BOX -->
+        <main class="main-blog">
+          <div class="retro-window">
+            <div class="window-header">
+              <span>✎ entry_01.doc - Notepad</span>
+              <span class="window-buttons">_ □ X</span>
+            </div>
+            <div class="window-toolbar">
+              <span>Address</span>
+              <span class="address-box">C:\WhimsyDiaries\entries\entry_01.doc</span>
+            </div>
+            <div class="window-content blog-text blog-window-content">
+              <div class="entry-meta">
+                <span><strong>Date:</strong> November 16, 2026</span>
+                <span><strong>Currently:</strong> Thinking & Writing ☁️</span>
+              </div>
+              <hr class="retro-divider">
+              
+              <h2>✿ Thoughts on Modern Politics & The Constitution ✿</h2>
+             
+              <p>
+                It was recently when a teacher of mine mentioned how us, the younger generation, don’t completely understand that what we are being shown and presented about our politics is not normal. This idea struck me with the thought of how we have been severely normalized to accept the fact that United States politics have never been more divided with Republicans and Democrats presenting verbal violence as a tactic of debate rather than one of disrespect.
+              </p>
+
+              <p>
+                Going back, the Republican party has grown to have many advocates who present their opinions to the public through podcasts or debates, the most famously named one being “Turning Point USA” created by the late Charlie Kirk, a college dropout whose opinions ultimately led to his death on September 10, 2025. Controversy is wrapped around the topic of his death, some claiming the killer was a Democratic follower and presenting Charlie Kirk as a Christ figure who died under his right of freedom of speech, while others argue that freedom of speech does not refer to freedom of consequence, highlighting that Charlie Kirk died under the pyramid of his own beliefs, with him being an advocate to the right to bear arms which ultimately led to his death. No matter what your idea or belief is about his death or our politics, there is one thing we can’t deny and it is that Turning Point USA has become one of the most mentioned political organizations this past year.
+              </p>
+
+              <p>
+                <!-- Type your next paragraph here -->
+              </p>
+
+              <div class="y2k-kaomoji-divider">
+                ✧･ﾟ: *✧･ﾟ:* (´｡• ᵕ •｡`) *:･ﾟ✧*:･ﾟ✧✧･ﾟ: *✧･ﾟ:* (´｡• ᵕ •｡`) *:･ﾟ✧*:･ﾟ✧
+              </div>
+            </div>
+          </div>
+        </main>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-note">
+         ✿  ✿  ✿  ✿ Thoughts written by Katherine • Coded By Arshmeet ✿  ✿  ✿  ✿ 
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
